@@ -6,8 +6,8 @@
   --surface-border: rgba(255, 255, 255, 0.08);
   --primary-color: #06b6d4; /* Cyan */
   --secondary-color: #e2e8f0; /* Crisp White/Slate */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
   --accent-gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --radius-md: 12px;
@@ -49,31 +49,39 @@ ul {
 
 /* Glassmorphism Utilities */
 .glass-panel, .glass-card {
-  background: rgba(15, 23, 42, 0.85); /* More opaque to hide the grid behind */
+  background: rgba(2, 6, 23, 0.95); /* Deep dark navy for maximum text contrast */
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-lg);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
 }
 
 .glass-card {
-  background: rgba(25, 25, 25, 0.4);
+  background: rgba(2, 6, 23, 0.85);
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-md);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 0 4px 24px rgba(6, 182, 212, 0.15);
 }
 
 /* Typography Utilities */
 .gradient-text {
-  background: var(--accent-gradient);
+  background: linear-gradient(90deg, #06b6d4, #e2e8f0, #0284c7, #06b6d4);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 200% center; }
 }
 
 .heading-1 {
@@ -181,4 +189,61 @@ ul {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor--hover {
+  width: 40px;
+  height: 40px;
+  background: rgba(6, 182, 212, 0.2);
+  border: 1px solid rgba(6, 182, 212, 0.5);
+}
+
+.custom-cursor-trail {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  pointer-events: none;
+  z-index: 99997;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease-out;
+}
+
+.custom-cursor-trail--hover {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(6, 182, 212, 0.15);
+}
+
+/* Global link hover cursor override */
+@media (hover: hover) {
+  a, button, .glass-card, .btn {
+    cursor: none !important;
+  }
+
+  body {
+    cursor: none !important;
+  }
+}
+
+/* Touch devices get normal cursors */
+@media (hover: none) {
+  body, a, button, .glass-card, .btn {
+    cursor: auto !important;
+  }
 }

@@ -20,7 +20,7 @@ const Contact = () => {
         </p>
 
         <div className="contact-links">
-          <a href="mailto:u2023338@giki.edu.pk" className="contact-item glass-card">
+          <a href="mailto:muaazbinsalman1@gmail.com" className="contact-item glass-card">
             <div className="contact-icon"><Mail size={24} /></div>
             <span>Email Me</span>
           </a>

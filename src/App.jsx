@@ -10,10 +10,12 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import { Scene } from './components/Scene';
+import CustomCursor from './components/CustomCursor';
 
 function App() {
   return (
     <div style={{ width: '100vw', height: '100vh', overflow: 'hidden', background: '#01030d' }}>
+      <CustomCursor />
       
       {/* Fixed Navbar rendered on top of everything */}
       <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', zIndex: 9999 }}>
