@@ -33,7 +33,7 @@ const About = () => {
               </div>
               <div className="detail-item">
                 <Mail size={20} className="text-primary" />
-                <span>u2023338@giki.edu.pk</span>
+                <span>muaazbinsalman1@gmail.com</span>
               </div>
               <div className="detail-item">
                 <Briefcase size={20} className="text-primary" />

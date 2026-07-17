@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
-import { ExternalLink, Shield, Database, Lock, Code, FileLock2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Shield, Database, Lock, Code, FileLock2 } from 'lucide-react';
 import { FaGithub as Github } from 'react-icons/fa';
 import './components.css';
 

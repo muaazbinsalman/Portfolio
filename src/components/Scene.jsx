@@ -1,15 +1,8 @@
 import React, { useRef, useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Text, Float, Grid, Html, Stars } from '@react-three/drei';
+import { Text, Float, Grid, Stars } from '@react-three/drei';
 import { useScroll } from '@react-three/drei';
 import * as THREE from 'three';
-
-import Hero from './Hero';
-import About from './About';
-import Experience from './Experience';
-import Projects from './Projects';
-import Skills from './Skills';
-import Contact from './Contact';
 
 export const Scene = () => {
   const scroll = useScroll();

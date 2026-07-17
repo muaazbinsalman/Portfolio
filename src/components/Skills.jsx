@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Server, ShieldCheck, Database, Award } from 'lucide-react';
+import { Code2, Server, ShieldCheck, Award } from 'lucide-react';
 import './components.css';
 
 const Skills = () => {
